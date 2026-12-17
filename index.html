@@ -237,6 +237,7 @@ function render(data) {
   document.getElementById("content").innerHTML =
     '<div class="cards">' +
       '<div class="card"><div class="label">Total charged</div><div class="value">' + money(data.total_charged) + '</div><div class="sub">charged this month, all cards</div></div>' +
+      '<div class="card"><div class="label">Total spent</div><div class="value">' + money(data.total_spent != null ? data.total_spent : data.total_charged) + '</div><div class="sub">cards + chequing</div></div>' +
       '<div class="card"><div class="label">True spend</div><div class="value">' + money(data.true_spend) + '</div><div class="sub">after Esther\'s share</div></div>' +
       '<div class="card"><div class="label">Monthly limit</div><div class="value">' + money(data.monthly_limit) + '</div><div class="sub">' + pct.toFixed(1) + '% used</div>' +
         '<div class="bar"><div class="' + (pct > 100 ? "over" : "") + '" style="width:' + Math.min(pct, 100) + '%"></div></div></div>' +
